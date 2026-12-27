@@ -5,7 +5,7 @@ import { createContract } from "../../src/server/contracts";
 import { prisma } from "../../src/server/db";
 import { importContracts } from "../../src/server/import";
 import { acceptInvite, createInvite, listPendingInvites, revokeInvite } from "../../src/server/invites";
-import { changePlan, getPlanUsage } from "../../src/server/plans";
+import { getPlanUsage, returnToFree } from "../../src/server/plans";
 import type { Actor } from "../../src/domain/permissions";
 import { addContract, contractInput, createUser, resetDb } from "./helpers";
 
@@ -16,6 +16,8 @@ async function freeCompany(): Promise<Actor> {
   const { id } = await createCompany(user.id, "Padaria");
   return { userId: user.id, companyId: id, role: "ADMIN" };
 }
+
+const setPlan = (actor: Actor, plan: "PRO") => prisma.company.update({ where: { id: actor.companyId }, data: { plan } });
 
 /** Direto no banco, para o teste não gastar tempo com a tela de cada contrato. */
 async function fill(actor: Actor, count: number) {
@@ -31,7 +33,7 @@ test("empresa nova começa no Grátis, que para em 15 contratos ativos", async (
   await fill(actor, 15);
   expect(await getPlanUsage(actor)).toEqual({ plan: "GRATIS", people: 1, contracts: 15 });
   await expect(addContract(actor)).rejects.toThrow("O plano Grátis vai até 15 contratos ativos");
-  await changePlan(actor, "PRO");
+  await setPlan(actor, "PRO");
   await addContract(actor);
   expect((await getPlanUsage(actor)).contracts).toBe(16);
 });
@@ -83,9 +85,9 @@ test("convite aberto ocupa vaga, e revogar libera", async () => {
 
 test("não desce para um plano em que o uso não cabe, e só o administrador troca", async () => {
   const actor = await freeCompany();
-  await changePlan(actor, "PRO");
+  await setPlan(actor, "PRO");
   await fill(actor, 16);
-  await expect(changePlan(actor, "GRATIS")).rejects.toMatchObject({ code: "INVALID" });
-  await expect(changePlan({ ...actor, role: "GESTOR" }, "EMPRESA")).rejects.toMatchObject({ code: "FORBIDDEN" });
+  await expect(returnToFree(actor)).rejects.toMatchObject({ code: "INVALID" });
+  await expect(returnToFree({ ...actor, role: "GESTOR" })).rejects.toMatchObject({ code: "FORBIDDEN" });
   await expect(getPlanUsage({ ...actor, role: "LEITOR" })).rejects.toMatchObject({ code: "FORBIDDEN" });
 });

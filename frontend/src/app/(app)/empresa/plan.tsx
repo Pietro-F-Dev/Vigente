@@ -1,27 +1,34 @@
 "use client";
 
 import { limitTexts, planIds, plans, type Plan, type Usage } from "@vigente/backend/domain/plans";
+import { unstable_rethrow } from "next/navigation";
 import { useState, useTransition } from "react";
 import { FormError } from "@/components/field";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
-import { changePlanAction } from "./actions";
+import { returnToFreeAction, startCheckoutAction } from "./actions";
 
 export function PlanSection({ plan, usage, locked }: { plan: Plan; usage: Usage; locked: boolean }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string>();
   const choose = (next: Plan) =>
     startTransition(async () => {
-      const result = await changePlanAction(next).catch(() => ({ error: "Não foi possível trocar agora. Tente de novo." }));
-      setError(result.error);
-      if (!result.error) toast(`Plano ${plans[next].name} em uso.`);
+      try {
+        // Os planos pagos seguem para a tela de pagamento.
+        const { error } = await (next === "GRATIS" ? returnToFreeAction() : startCheckoutAction(next));
+        setError(error);
+        if (!error && next === "GRATIS") toast("Plano Grátis em uso.");
+      } catch (error) {
+        unstable_rethrow(error);
+        setError("Não foi possível trocar agora. Tente de novo.");
+      }
     });
   return (
     <section className="grid grid-cols-1 gap-5">
       <div className="grid gap-1">
         <h2 className="text-lg font-semibold">Plano e uso</h2>
-        <p className="text-muted-foreground">As assinaturas ainda não abriram: a troca é livre e nada é cobrado.</p>
+        <p className="text-muted-foreground">O pagamento é uma simulação com cartões de teste: nada é cobrado.</p>
       </div>
       <div className="grid gap-x-8 gap-y-5 rounded-xl bg-card p-5 sm:grid-cols-2 sm:p-6">
         <Meter label="Pessoas e convites abertos" used={usage.people} limit={plans[plan].people} />
@@ -42,8 +49,8 @@ export function PlanSection({ plan, usage, locked }: { plan: Plan; usage: Usage;
               {current ? (
                 <p className="flex h-11 items-center font-medium text-primary">Plano atual</p>
               ) : (
-                <Button type="button" variant="outline" className="h-11 px-4 text-base" disabled={pending || locked} onClick={() => choose(id)}>
-                  Usar o {plans[id].name}
+                <Button type="button" variant="outline" className="h-11 px-4 text-base" disabled={pending || (locked && id === "GRATIS")} onClick={() => choose(id)}>
+                  {id === "GRATIS" ? "Voltar ao Grátis" : `Assinar o ${plans[id].name}`}
                 </Button>
               )}
             </li>

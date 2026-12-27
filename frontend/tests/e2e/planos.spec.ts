@@ -12,7 +12,9 @@ test("o plano Grátis para na segunda pessoa, e trocar de plano libera", async (
   await page.goto("/empresa");
   await expect(page.getByText("2 de 2")).toBeVisible();
   expect(await sideScroll(page)).toBe(0);
-  await page.getByRole("button", { name: "Usar o Pro" }).click();
+  await page.getByRole("button", { name: "Assinar o Pro" }).click();
+  await page.getByRole("button", { name: /^Pagar/ }).click();
+  await page.getByRole("link", { name: "Voltar para Empresa" }).click();
   await expect(page.getByText("2 de 10")).toBeVisible();
   await page.goto("/equipe");
   await page.getByRole("button", { name: "Criar convite" }).click();

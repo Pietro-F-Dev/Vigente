@@ -152,7 +152,7 @@ export default function HomePage() {
           <div className="grid gap-3">
             <h2 className={heading}>Planos</h2>
             <p className="text-lg text-muted-foreground">
-              As assinaturas ainda não abriram. Toda conta começa no Grátis e pode trocar de plano sem pagar nada.
+              Toda conta começa no Grátis. A assinatura é uma simulação com cartões de teste: nada é cobrado.
             </p>
           </div>
           <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
