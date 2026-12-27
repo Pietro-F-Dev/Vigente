@@ -113,8 +113,33 @@ model Company {
   contractEvents ContractEvent[]
   reminders      Reminder[]
   quotes         Quote[]
+  checkouts      Checkout[]
 
   @@map("company")
+}
+
+enum CheckoutStatus {
+  ABERTO
+  /// Esperando a pessoa confirmar no banco.
+  CONFIRMAR
+  PAGO
+}
+
+/// Pagamento simulado de um plano. Nenhum dado de cartão existe aqui.
+model Checkout {
+  id          String         @id @default(uuid())
+  companyId   String
+  company     Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  plan        Plan
+  amountCents Int
+  status      CheckoutStatus @default(ABERTO)
+  /// Final do cartão de teste usado.
+  card        String?
+  createdAt   DateTime       @default(now())
+  paidAt      DateTime?
+
+  @@index([companyId, createdAt])
+  @@map("checkout")
 }
 
 model Membership {

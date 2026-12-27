@@ -38,6 +38,7 @@ const sections = [
     title: "No seu navegador",
     items: [
       "Um cookie mantém você conectado. Outros dois são de apoio: um mostra o aviso de que algo foi salvo, e outro lembra que você dispensou os primeiros passos.",
+      "Se você instalar o aplicativo, só o aviso de falta de internet fica guardado. Contratos não são copiados para o aparelho.",
       "A escolha entre tema claro e escuro fica guardada só no seu aparelho.",
     ],
   },

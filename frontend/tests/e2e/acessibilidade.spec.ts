@@ -1,6 +1,6 @@
 import axe from "axe-core";
 import { expect, type Page } from "@playwright/test";
-import { test } from "./helpers";
+import { createCompany, test } from "./helpers";
 
 async function problems(page: Page) {
   // Leva as entradas animadas ao fim: no meio do caminho, o contraste é outro.
@@ -43,6 +43,20 @@ for (const path of [...inside, "um contrato"])
     await page.waitForURL(/\/contratos\/.+/);
     await check(page, new URL(page.url()).pathname);
   });
+
+test("o pagamento sem falhas de acessibilidade", async ({ page }) => {
+  // Empresa própria: na demonstração, outra compra aberta ao mesmo tempo substituiria esta.
+  await createCompany(page);
+  await page.goto("/empresa");
+  await page.getByRole("button", { name: "Assinar o Pro" }).click();
+  await page.waitForURL(/\/pagamento\/.+/);
+  const { pathname } = new URL(page.url());
+  await check(page, pathname);
+  await page.getByRole("radio", { name: /3155/ }).check();
+  await page.getByRole("button", { name: /^Pagar/ }).click();
+  await expect(page.getByRole("button", { name: "Autorizar", exact: true })).toBeVisible();
+  await check(page, pathname);
+});
 
 test("as respostas levam os cabeçalhos de segurança", async ({ request }) => {
   const headers = (await request.get("/")).headers();

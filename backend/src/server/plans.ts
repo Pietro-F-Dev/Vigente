@@ -3,7 +3,7 @@ import { DEMO_COMPANY_ID } from "../domain/demo";
 import { AppError } from "../domain/errors";
 import type { Actor } from "../domain/permissions";
 import { todayInSaoPaulo } from "../domain/dates";
-import { fits, planIds, plans, type Plan, type Usage } from "../domain/plans";
+import { fits, plans, type Plan, type Usage } from "../domain/plans";
 import type { Prisma } from "../generated/prisma/client";
 import { assertCan, assertNotDemo } from "./actor";
 import { prisma } from "./db";
@@ -26,7 +26,7 @@ async function countUsage(tx: Tx, companyId: string, now: Date): Promise<Usage> 
 }
 
 /** Segura as outras gravações que mudam o uso da mesma empresa até esta terminar. */
-const lockUsage = (tx: Tx, companyId: string) =>
+export const lockUsage = (tx: Tx, companyId: string) =>
   tx.$executeRaw`SELECT pg_advisory_xact_lock(7312, hashtext(${companyId}))`;
 
 /** Chame dentro da transação que cria os contratos ou o convite. */
@@ -56,15 +56,19 @@ export async function getPlanUsage(actor: Actor, now = new Date()): Promise<Usag
   return { plan, ...usage };
 }
 
-/** Não há cobrança: a troca vale na hora, desde que o uso caiba no plano novo. */
-export async function changePlan(actor: Actor, plan: Plan, now = new Date()): Promise<void> {
+export async function assertFits(tx: Tx, companyId: string, plan: Plan, now: Date): Promise<void> {
+  if (!fits(plan, await countUsage(tx, companyId, now)))
+    throw new AppError("INVALID", `O uso de hoje não cabe no plano ${plans[plan].name}. Encerre contratos ou reduza a equipe antes.`);
+}
+
+/** Cancela a assinatura. Os planos pagos só entram pelo pagamento, em billing.ts. */
+export async function returnToFree(actor: Actor, now = new Date()): Promise<void> {
   assertCan(actor, "company.manage");
+  // Lá o uso é de todos: no Grátis, ninguém mais cadastraria.
   assertNotDemo(actor);
-  if (!planIds.includes(plan)) throw new AppError("INVALID", "Escolha um dos planos.");
   await prisma.$transaction(async (tx) => {
     await lockUsage(tx, actor.companyId);
-    if (!fits(plan, await countUsage(tx, actor.companyId, now)))
-      throw new AppError("INVALID", `O uso de hoje não cabe no plano ${plans[plan].name}. Encerre contratos ou reduza a equipe antes.`);
-    await tx.company.update({ where: { id: actor.companyId }, data: { plan } });
+    await assertFits(tx, actor.companyId, "GRATIS", now);
+    await tx.company.update({ where: { id: actor.companyId }, data: { plan: "GRATIS" } });
   });
 }

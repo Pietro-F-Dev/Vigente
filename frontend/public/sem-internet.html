@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a3525" />
+    <title>Sem internet · Vigente</title>
+    <style>
+      body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: #0a3525; color: #fff; font: 1.0625rem/1.5 system-ui, sans-serif; }
+      main { max-width: 24rem; padding: 2rem; }
+      h1 { margin: 1.5rem 0 0.5rem; font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; }
+      p { margin: 0 0 1.75rem; color: #d5e0da; }
+      button { min-height: 3rem; padding: 0 1.5rem; border: 0; border-radius: 0.5rem; background: #f8cb2e; color: #0a3525; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+      button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><path fill="#f8cb2e" d="M7 0h1.5v3.5a1.5 1.5 0 0 0 3 0V0h9v3.5a1.5 1.5 0 0 0 3 0V0H25a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7Z"/><path fill="none" stroke="#0a3525" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M8 13.5 14.5 25l10-15"/></svg>
+      <h1>Você está sem internet</h1>
+      <p>Seus contratos estão guardados. A página abre sozinha quando a conexão voltar.</p>
+      <button type="button" onclick="location.reload()">Tentar de novo</button>
+    </main>
+    <script>
+      addEventListener("online", () => location.reload());
+    </script>
+  </body>
+</html>
