@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DEMO_COMPANY_ID } from "@vigente/backend/domain/demo";
+import { DemoSection } from "@/components/demo-section";
 import { Fold } from "@/components/fold";
 import { NoAccess } from "@/components/no-access";
 import { PageHeader } from "@/components/page-header";
@@ -23,6 +24,7 @@ export default async function CompanyPage() {
   return (
     <div className="page-in grid grid-cols-1 gap-8">
       <PageHeader title="Dados da empresa" intro="O nome aparece no topo de todas as telas da equipe." />
+      {actor.companyId === DEMO_COMPANY_ID && <DemoSection role={actor.role} />}
       <CompanyForm name={company.name} phone={company.phone ?? ""} />
       <PlanSection plan={plan} usage={usage} locked={actor.companyId === DEMO_COMPANY_ID} />
       {payments.length > 0 && (

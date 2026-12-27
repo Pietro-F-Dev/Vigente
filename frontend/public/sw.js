@@ -1,6 +1,7 @@
 // Só cuida da falta de internet. Nenhuma página com dados é guardada no aparelho:
 // prazos e valores velhos enganariam, e outra pessoa poderia abri-los.
-const CACHE = "sem-internet-1";
+// Aumente o número ao mudar a página, para os aparelhos trocarem a cópia guardada.
+const CACHE = "sem-internet-2";
 const PAGE = "/sem-internet.html";
 
 self.addEventListener("install", (event) => {

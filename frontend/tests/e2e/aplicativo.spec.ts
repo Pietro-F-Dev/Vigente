@@ -45,6 +45,8 @@ test("sem internet aparece um aviso, e nenhum dado fica guardado no aparelho", a
     return requests.flat().map(({ url }) => new URL(url).pathname);
   });
   expect(saved).toEqual(["/sem-internet.html"]);
+  // O sinal de "voltou" do navegador pode chegar antes de a rede funcionar. Aqui ele nem chega.
+  await page.addInitScript(() => window.addEventListener("online", (event) => event.stopImmediatePropagation(), true));
   await context.setOffline(true);
   await page.goto("/painel");
   await expect(page.getByRole("heading", { name: "Você está sem internet" })).toBeVisible();

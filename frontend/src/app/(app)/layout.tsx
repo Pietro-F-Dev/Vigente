@@ -1,7 +1,5 @@
-import { DEMO_COMPANY_ID } from "@vigente/backend/domain/demo";
 import { UserRound } from "lucide-react";
 import Link from "next/link";
-import { DemoBanner } from "@/components/demo-banner";
 import { LogoMark } from "@/components/logo";
 import { MainNav } from "@/components/main-nav";
 import { QuickSearch } from "@/components/quick-search";
@@ -35,7 +33,6 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   ];
   return (
     <>
-      {actor.companyId === DEMO_COMPANY_ID && <DemoBanner role={actor.role} />}
       <header className="bg-pine text-white print:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2">
           <p className="flex min-w-0 flex-1 items-center gap-2.5 font-semibold xl:max-w-52 xl:flex-initial">

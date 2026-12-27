@@ -22,7 +22,19 @@
       <button type="button" onclick="location.reload()">Tentar de novo</button>
     </main>
     <script>
-      addEventListener("online", () => location.reload());
+      // O navegador avisa que a internet voltou uma vez só, às vezes antes de ela funcionar.
+      // Por isso a página também confere sozinha, e só recarrega quando o site responde.
+      async function check() {
+        try {
+          await fetch("/sw.js", { method: "HEAD", cache: "no-store" });
+          location.reload();
+        } catch {}
+      }
+      // Aberta pelo próprio endereço, não há para onde voltar.
+      if (location.pathname !== "/sem-internet.html") {
+        addEventListener("online", check);
+        setInterval(check, 3000);
+      }
     </script>
   </body>
 </html>
