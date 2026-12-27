@@ -6,6 +6,8 @@ import Link from "next/link";
 import { DemoButton } from "@/components/demo-button";
 import { DeadlineCalculator } from "@/components/home/deadline-calculator";
 import { ReportPreview } from "@/components/home/report-preview";
+import Image from "next/image";
+import { InstallApp } from "@/components/install-app";
 import { Logo } from "@/components/logo";
 import { Steps } from "@/components/home/steps";
 import { YearBoard } from "@/components/home/year-board";
@@ -187,6 +189,26 @@ export default function HomePage() {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        <section className="overflow-hidden bg-mint">
+          <div className={cn(wrap, "grid grid-cols-1 items-center gap-x-14 gap-y-12 pt-20 md:grid-cols-[1.4fr_1fr]")}>
+            <div className="grid justify-items-start gap-5 md:pb-20">
+              <h2 className={heading}>Leve os prazos no bolso</h2>
+              <p className="max-w-[52ch] text-lg">
+                Instale a Vigente direto do navegador, no celular ou no computador. Ela ganha ícone e janela própria, sem
+                passar por loja de aplicativos.
+              </p>
+              <InstallApp className={solid} />
+            </div>
+            <Image
+              src="/app/tela-celular.png"
+              alt="Painel da Vigente aberto no celular, com o custo por mês e a situação dos contratos"
+              width={390}
+              height={800}
+              className="-mb-40 w-64 justify-self-center rounded-t-[2rem] border-8 border-b-0 border-foreground sm:w-72 dark:border-input"
+            />
           </div>
         </section>
 

@@ -24,7 +24,8 @@ Um contrato que termina em 31/12, renova sozinho e pede 60 dias de aviso precisa
 contratos com data limite, decisões (renovar, renegociar, encerrar), painel, linha do tempo de 12 meses,
 busca, histórico, gráficos no painel, relatório por ano, economia obtida, agenda do mês, lembretes por pessoa, reajuste
 pelo IPCA, INPC ou IGP-M, comparação de propostas, carta de aviso pronta, prazos no Google Agenda e no Outlook, e planilha
-para importar e baixar. Também tem limites por plano, primeiros passos, troca de senha e exclusão da empresa e da conta.
+para importar e baixar. Também pode ser instalado como
+aplicativo pelo navegador, e tem limites por plano, primeiros passos, troca de senha e exclusão da empresa e da conta.
 
 **Limites conhecidos:** não há avisos nem recuperação de senha por e-mail, porque enviar e-mail exige domínio próprio, e o
 projeto não tem custo nenhum. Também não há envio de arquivos, e os planos não cobram nada.
@@ -53,6 +54,7 @@ na primeira entrada de cada dia. Convites, remoção de pessoas e dados da empre
 │   ├── src/app/         páginas e ações
 │   ├── src/components/  partes das telas
 │   ├── src/lib/         sessão e utilidades
+│   ├── public/          ícones do aplicativo e aviso de falta de internet
 │   └── tests/           testes no navegador
 └── backend/           regras e dados
     ├── src/domain/      prazos, custos, dinheiro, permissões e erros
@@ -113,6 +115,8 @@ teste de navegador usa o Edge já instalado. Em outros sistemas, rode antes
 - **Limite do plano com trava por empresa:** contar e gravar acontecem na mesma transação, uma por vez.
 - **Troca de senha:** pede a atual, tem limite de tentativas e desconecta os outros aparelhos.
 - **Acessibilidade conferida por teste:** o axe examina cada tela, nos dois temas, contra a WCAG 2.2 AA.
+- **Aplicativo sem dados no aparelho:** sem internet aparece só um aviso. Prazos antigos guardados enganariam, e ficariam ao
+  alcance de quem pegasse o celular.
 - **Dinheiro em centavos inteiros:** sem erro de arredondamento.
 - **Valores protegidos:** para o leitor, valores e link do documento nem saem do banco.
 

@@ -27,6 +27,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const pages = [
     ...links,
     { href: "/conta", label: "Minha conta" },
+    { href: "/conta#aplicativo", label: "Instalar aplicativo" },
     { href: "/agenda/conectar", label: "Google Agenda e Outlook" },
     ...(can(actor.role, "contract.manage")
       ? [{ href: "/contratos/novo", label: "Novo contrato" }, { href: "/contratos/importar", label: "Importar planilha" }]
