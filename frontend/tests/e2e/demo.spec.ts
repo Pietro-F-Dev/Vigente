@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test";
 import { createCompany, sideScroll, test } from "./helpers";
 
-test("conta demo abre com um clique e troca de papel", async ({ page }) => {
+test("conta demo abre com um clique", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Entrar com a conta demo" }).first().click();
   await expect(page.getByRole("heading", { name: "Café Demonstração" })).toBeVisible();
@@ -16,12 +16,24 @@ test("conta demo abre com um clique e troca de papel", async ({ page }) => {
   await page.getByRole("button", { name: "Criar convite" }).click();
   await expect(page.getByText("Isto fica desativado na demonstração.")).toBeVisible();
 
+  await expect(page.getByLabel("Demonstração")).toHaveCount(0);
+});
+
+test("na demonstração, a troca de papel fica em Empresa", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Entrar com a conta demo" }).first().click();
+  await expect(page.getByText("Seu papel: Administrador")).toBeVisible();
+  await page.goto("/empresa");
   await page.getByRole("button", { name: "Leitor", exact: true }).click();
   await expect(page.getByText("Seu papel: Leitor")).toBeVisible();
   await expect(page.locator("body")).not.toContainText("R$");
   await page.getByRole("link", { name: /Aluguel da loja Centro/ }).first().click();
   await expect(page.getByRole("heading", { name: "Dados do contrato" })).toBeVisible();
   await expect(page.locator("body")).not.toContainText("R$");
+  // Quem não abre Empresa troca de papel em Minha conta.
+  await page.goto("/conta");
+  await page.getByRole("button", { name: "Gestor", exact: true }).click();
+  await expect(page.getByText("Seu papel: Gestor")).toBeVisible();
   await page.getByRole("button", { name: "Sair" }).click();
   await expect(page).toHaveURL(/\/entrar$/);
   await expect(page.getByRole("button", { name: "Entrar com a conta demo" })).toBeVisible();
@@ -29,6 +41,8 @@ test("conta demo abre com um clique e troca de papel", async ({ page }) => {
 
 test("quem já tem conta não perde a sessão", async ({ page }) => {
   await createCompany(page);
+  await page.goto("/empresa");
+  await expect(page.getByRole("heading", { name: "Plano e uso" })).toBeVisible();
   await expect(page.getByLabel("Demonstração")).toHaveCount(0);
   await page.goto("/");
   await page.getByRole("button", { name: "Entrar com a conta demo" }).first().click();
