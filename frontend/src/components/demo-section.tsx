@@ -5,14 +5,16 @@ import { cn } from "@/lib/utils";
 
 const roles: Role[] = ["ADMIN", "GESTOR", "LEITOR"];
 
-/** Fica em Empresa, e em Minha conta para os papéis que não abrem aquela página. */
+/** Fica em Minha conta, a única página de ajustes que os três papéis abrem. */
 export function DemoSection({ role }: { role: Role }) {
   return (
     <section aria-label="Demonstração" className="grid grid-cols-1 gap-5 rounded-xl bg-card p-5 sm:p-6">
       <div className="grid gap-1">
         <h2 className="text-lg font-semibold">Demonstração</h2>
         <p className="max-w-[65ch]">
-          Outros visitantes veem o que for escrito aqui, e tudo é restaurado todo dia. Não use dados reais.
+          Esta conta é a mesma para todos os visitantes. Eles veem o que for escrito aqui, e tudo é restaurado todo dia. Não use
+          dados reais. Para trocar o nome e a senha,{" "}
+          <Link href="/cadastrar" className="font-medium text-primary underline underline-offset-4">crie a sua conta</Link>.
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">

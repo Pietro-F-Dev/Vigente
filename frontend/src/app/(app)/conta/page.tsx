@@ -30,12 +30,8 @@ export default async function AccountPage() {
       <PageHeader title="Minha conta" intro={user.email} />
       {actor.companyId === DEMO_COMPANY_ID ? (
         <>
-        {actor.role !== "ADMIN" && <DemoSection role={actor.role} />}
-        <p className="rounded-xl bg-card p-5 sm:p-6">
-          Na demonstração, a conta é a mesma para todos os visitantes e não pode ser alterada.{" "}
-          <Link href="/cadastrar" className="font-medium text-primary underline underline-offset-4">Crie a sua</Link> para trocar o nome e a senha.
-        </p>
-        {app}
+          <DemoSection role={actor.role} />
+          {app}
         </>
       ) : (
         <>
